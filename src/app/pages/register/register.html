@@ -1,0 +1,222 @@
+<section class="container mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+  <div class="mx-auto">
+    <div class="mx-auto justify-center px-6 py-12">
+      <div class="w-full xl:w-3/4 lg:w-11/12">
+        <div
+          class="w-full lg:w-7/12 bg-white dark:bg-gray-700 rounded-lg lg:rounded-l-none"
+        >
+          <h2 class="text-4xl text-center my-3 text-green-600">Register</h2>
+           <form
+            class="max-w-md mx-auto"
+            [formGroup]="registerForm"
+            (ngSubmit)="submit()"
+          >
+            <div class="mb-2">
+              <label
+                for="name"
+                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                >name</label
+              >
+              <input
+                formControlName="name"
+                type="text"
+                id="name"
+                class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-green-500 dark:focus:border-green-500"
+              />
+            </div>
+            @let namecontrol=registerForm.controls['name'] ;
+            @if(namecontrol.errors&&namecontrol.touched){
+            <div
+              class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+              role="alert"
+            >
+              <svg
+                class="shrink-0 inline w-4 h-4 me-3 mt-[2px]"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+                />
+              </svg>
+              <span class="sr-only">Danger</span>
+              <div>
+                <ul class="mt-1.5 list-disc list-inside">
+                  @if (namecontrol.hasError('required')) {
+                  <li>name is required</li>
+                  } @if (namecontrol.hasError('minlength')) {
+                  <li>min length is 3 characters</li>
+                  } @if (namecontrol.hasError('maxlength')) {
+                  <li>max length is 10 characters</li>
+                  }
+                </ul>
+              </div>
+            </div>
+            }
+            <div class="mb-2">
+              <label
+                for="email"
+                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                >email</label
+              >
+              <input
+                formControlName="email"
+                type="email"
+                id="email"
+                class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-green-500 dark:focus:border-green-500"
+              />
+            </div>
+            @let emailcontrol= registerForm.controls['email'];
+            @if(emailcontrol.errors&&emailcontrol.touched){
+            <div
+              class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+              role="alert"
+            >
+              <svg
+                class="shrink-0 inline w-4 h-4 me-3 mt-[2px]"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+                />
+              </svg>
+              <span class="sr-only">Danger</span>
+              <div>
+                <ul class="mt-1.5 list-disc list-inside">
+                  @if (emailcontrol.hasError('required')) {
+                  <li>email is required</li>
+                  } @if (emailcontrol.hasError('email')) {
+                  <li>please enter the valid email</li>
+                  }
+                </ul>
+              </div>
+            </div>
+            }
+            <div class="mb-2">
+              <label
+                for="password"
+                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                >password</label
+              >
+
+              <input
+                formControlName="password"
+                type="password"
+                id="password"
+                class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-green-500 dark:focus:border-green-500"
+              />
+            </div>
+            @let passwordcontrol=registerForm.controls['password']; @if
+            (passwordcontrol.errors&&passwordcontrol.touched){
+            <div
+              class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+              role="alert"
+            >
+              <svg
+                class="shrink-0 inline w-4 h-4 me-3 mt-[2px]"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+                />
+              </svg>
+              <span class="sr-only">Danger</span>
+              <div>
+                <span class="font-medium"
+                  >Ensure that these requirements are met:</span
+                >
+                <ul class="mt-1.5 list-disc list-inside">
+                  @if (passwordcontrol.hasError('required')) {
+                  <li>password is required</li>
+                  } @if (passwordcontrol.hasError('minlength')) {
+                  <li>min length is 6 characters</li>
+                  }
+                </ul>
+              </div>
+            </div>
+            }
+            <div class="mb-2">
+              <label
+                for="repassword"
+                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                >rePassword</label
+              >
+              <input
+                formControlName="rePassword"
+                type="password"
+                id="repassword"
+                class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-green-500 dark:focus:border-green-500"
+              />
+            </div>
+
+            <div class="mb-2">
+              <label
+                for="phone"
+                class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                >phone</label
+              >
+              <input
+                formControlName="phone"
+                type="tel"
+                id="phone"
+                class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-green-500 focus:border-green-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-green-500 dark:focus:border-green-500"
+              />
+            </div>
+            @let phonecontrol=registerForm.controls['phone']; @if
+            (phonecontrol.errors&&phonecontrol.touched){
+            <div
+              class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+              role="alert"
+            >
+              <svg
+                class="shrink-0 inline w-4 h-4 me-3 mt-[2px]"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z"
+                />
+              </svg>
+              <span class="sr-only">Danger</span>
+              <div>
+                <span class="font-medium"
+                  >Ensure that these requirements are met:</span
+                >
+                <ul class="mt-1.5 list-disc list-inside">
+                  @if (phonecontrol.hasError('required')) {
+                  <li>phone is required</li>
+                  } @if (phonecontrol.hasError('pattern')) {
+                  <li>enter valid phone number</li>
+                  }
+                </ul>
+              </div>
+            </div>
+          }
+            <div class="flex justify-center">
+              <button
+                class="relative inline-flex items-center justify-center p-0.5 mb-2 me-2 overflow-hidden text-sm font-medium text-gray-900 rounded-lg group bg-gradient-to-br from-green-400 via-green-500 to-green-600 hover:bg-gradient-to-br focus:ring-4 focus:outline-none focus:ring-green-300 dark:focus:ring-green-800 dark:text-white dark:hover:text-gray-900 focus:ring-4 focus:outline-none focus:ring-lime-200 dark:focus:ring-lime-800"
+                [routerLink]="['/login']"
+              >
+                <span
+                  class="relative px-5 py-2.5 transition-all ease-in duration-75 bg-white dark:bg-gray-900 rounded-md group-hover:bg-transparent group-hover:dark:bg-transparent"
+                >
+                  Register
+                </span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
